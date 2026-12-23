@@ -1,0 +1,27 @@
+[project]
+name = "blorange"
+version = "1.0.0"
+description = "A font that runs a small neural network to color what you type."
+authors = [{ name = "arihantbansal" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fonttools[woff]>=4.55",
+    "numpy>=2.0",
+    "uharfbuzz>=0.45",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+train = ["torch>=2.5", "wordfreq>=3.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 92
+lint.select = ["B", "E", "F", "I", "UP"]
+lint.ignore = ["B905"]
